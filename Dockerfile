@@ -29,4 +29,6 @@ RUN mkdir -p /tmp/uv-cache && chmod 777 /tmp/uv-cache
 
 EXPOSE 8080
 USER 65532:65532
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=6 \
+    CMD curl --fail --silent --max-time 3 http://127.0.0.1:8080/ > /dev/null || exit 1
 CMD ["/app/.venv/bin/gunicorn", "--bind", "0.0.0.0:8080", "--timeout", "0", "app:app"]

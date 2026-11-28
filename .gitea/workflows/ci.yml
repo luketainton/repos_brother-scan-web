@@ -11,7 +11,9 @@ jobs:
     uses: actions/gha-workflows/.gitea/workflows/ci-python-unified.yml@main
     with:
       package-manager: uv
-      python-version: '3.12'
+      python-version: '3.14'
       docker-enabled: true
-      sonarqube: false
       security-scan: true
+      qualor-enabled: true
+    secrets:
+      ONEPASSWORD_SERVICE_ACCOUNT_TOKEN: ${{ secrets.ONEPASSWORD_SERVICE_ACCOUNT_TOKEN }}
