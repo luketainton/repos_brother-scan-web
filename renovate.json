@@ -2,7 +2,10 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "assignAutomerge": false,
   "assigneesFromCodeOwners": false,
-  "dependencyDashboardAutoclose": true,
+  "dependencyDashboard": {
+    "autoclose": true,
+    "osvVulnerabilitySummary": "all"
+  },
   "extends": ["config:recommended"],
   "ignorePaths": ["**/.archive/**"],
   "labels": ["type/dependencies"],
@@ -14,7 +17,6 @@
   "semanticCommitScope": "deps",
   "semanticCommitType": "feat",
   "osvVulnerabilityAlerts": true,
-  "dependencyDashboardOSVVulnerabilitySummary": "all",
   "vulnerabilityAlerts": {
     "commitMessagePrefix": "[SECURITY] ",
     "enabled": true,
